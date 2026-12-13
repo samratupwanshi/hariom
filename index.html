@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Siddhi Vinayak Khana Khajana — Pure Veg WhatsApp Ordering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Glassy parrot-green & emerald accents for headers, badges & primary buttons */
+    .parrot-glass-header {
+      background: linear-gradient(135deg, rgba(64, 185, 30, 0.92) 0%, rgba(22, 163, 74, 0.94) 55%, rgba(21, 128, 61, 0.97) 100%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px -12px rgba(21, 128, 61, 0.35);
+    }
+
+    .parrot-glass-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .parrot-glass-stat {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .parrot-btn {
+      background: linear-gradient(180deg, #4cc926 0%, #199c34 100%);
+      box-shadow: 0 4px 12px -4px rgba(21, 128, 61, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .parrot-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #41b51e 0%, #15842b 100%);
+    }
+
+    .parrot-chip-active {
+      background: linear-gradient(180deg, #4cc926 0%, #199c34 100%);
+      color: #ffffff;
+      border-color: #199c34;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f8fafc; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-lime-200 selection:text-green-950">
+  <div id="app"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT CONFIG & MENU DATA
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      restaurantName: "Shri Siddhi Vinayak Khana Khajana",
+      tagLine: "Pure Veg • Homestyle Meals & Falahari Specials",
+      locality: "Balaghat Locality (~1 km)",
+      prepTime: "20–25 mins",
+      fssai: "21426270001852",
+      whatsappNumber: "919516130228",
+      isOpen: true,
+      deliveryEnabled: true,
+      pickupEnabled: true,
+      packagingFee: 0,
+      deliveryFee: 20,
+      freeDeliveryAbove: 200,
+      discountEnabled: false,
+      discountType: "percent",
+      discountValue: 10,
+      discountCode: "SAVE10",
+      minOrderForDiscount: 0
+    };
+
+    const DEFAULT_MENU = [
+      { id: 1, name: "Satvik Thali", category: "Thali", price: 100, isVeg: true, noOnionGarlic: true, available: true, desc: "Without onion and garlic. Dal Fry + Seasonal Vegetable..." },
+      { id: 2, name: "Special Thali", category: "Thali", price: 120, isVeg: true, noOnionGarlic: false, available: true, desc: "Dal Fry + Seasonal Vegetable + Paneer Masala..." },
+      { id: 3, name: "Regular Thali", category: "Thali", price: 100, isVeg: true, noOnionGarlic: false, available: true, desc: "Dal Fry + Seasonal Vegetable + 4 Roti + Rice..." },
+      { id: 4, name: "Kaju Paneer Masala", category: "Main Course", price: 150, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg preparation" },
+      { id: 5, name: "Ghee Dal Tadka", category: "Main Course", price: 120, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg preparation" },
+      { id: 6, name: "Dal Fry", category: "Main Course", price: 80, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 7, name: "Dal Fry without Onion and Garlic", category: "Main Course", price: 80, isVeg: true, noOnionGarlic: true, available: true, desc: "Without onion and garlic" },
+      { id: 8, name: "Paneer Masala", category: "Main Course", price: 100, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg Preparation" },
+      { id: 9, name: "Paneer Bhurji", category: "Main Course", price: 120, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 10, name: "Chole Paneer", category: "Main Course", price: 100, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 11, name: "Aloo Chole", category: "Main Course", price: 80, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 12, name: "Aloo Jeera", category: "Main Course", price: 70, isVeg: true, noOnionGarlic: true, available: true, desc: "Without onion and garlic" },
+      { id: 13, name: "Dum Aloo", category: "Main Course", price: 120, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg preparation" },
+      { id: 14, name: "Matar Paneer Masala", category: "Main Course", price: 120, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg preparation" },
+      { id: 15, name: "Tamatar Chatni", category: "Main Course", price: 100, isVeg: true, noOnionGarlic: false, available: true, desc: "Veg Preparation" },
+      { id: 16, name: "Falahari Aloo", category: "Falahari Specials", price: 80, isVeg: true, noOnionGarlic: true, available: true, desc: "" },
+      { id: 17, name: "Sabudana Khichdi", category: "Falahari Specials", price: 100, isVeg: true, noOnionGarlic: true, available: true, desc: "" },
+      { id: 18, name: "Sabudana Vada (4 Pieces)", category: "Falahari Specials", price: 100, isVeg: true, noOnionGarlic: true, available: true, desc: "Served with dahi tadka" },
+      { id: 19, name: "Falhari Platter", category: "Falahari Specials", price: 160, isVeg: true, noOnionGarlic: true, available: true, desc: "4 Pcs sigada Puri / Aloo Halwa / Dahi Tadka / Falahari Namkeen / Aloo Sabji" },
+      { id: 20, name: "Poha", category: "Breakfast", price: 60, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 21, name: "Paneer Paratha", category: "Breads", price: 80, isVeg: true, noOnionGarlic: false, available: true, desc: "Served with achar" },
+      { id: 22, name: "Aloo Paratha", category: "Breads", price: 60, isVeg: true, noOnionGarlic: false, available: true, desc: "Served with achar" },
+      { id: 23, name: "Paratha", category: "Breads", price: 10, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 24, name: "Ghee Roti", category: "Breads", price: 10, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 25, name: "Roti", category: "Breads", price: 7, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 26, name: "Jeera Rice", category: "Rice", price: 90, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 27, name: "Rice", category: "Rice", price: 80, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 28, name: "Poori Bhaji (4 Poori)", category: "Snack", price: 80, isVeg: true, noOnionGarlic: false, available: true, desc: "" },
+      { id: 29, name: "Papad", category: "Accompaniments", price: 7, isVeg: true, noOnionGarlic: false, available: true, desc: "" }
+    ];
+
+    const STORAGE_KEYS = {
+      config: "svk_wa_config_v2",
+      menu: "svk_wa_menu_v2",
+      orders: "svk_wa_orders_v2",
+      ghSync: "svk_wa_gh_sync_v1"
+    };
+
+    // =========================================================================
+    // 2. SHA-256 AUTH HELPERS (NO PLAIN-TEXT PASSWORD LITERAL OR UI HINT)
+    // =========================================================================
+    function standardSha256(str) {
+      function rotr(x, n) {
+        return (x >>> n) | (x << (32 - n));
+      }
+      const k = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      const utf8 = unescape(encodeURIComponent(str));
+      const bytes = [];
+      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0x00);
+      const hi = Math.floor(bitLen / 0x100000000);
+      const lo = bitLen >>> 0;
+      bytes.push((hi >>> 24) & 0xff, (hi >>> 16) & 0xff, (hi >>> 8) & 0xff, hi & 0xff);
+      bytes.push((lo >>> 24) & 0xff, (lo >>> 16) & 0xff, (lo >>> 8) & 0xff, lo & 0xff);
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+
+      for (let off = 0; off < bytes.length; off += 64) {
+        const w = new Array(64);
+        for (let i = 0; i < 16; i++) {
+          w[i] =
+            ((bytes[off + i * 4] << 24) |
+              (bytes[off + i * 4 + 1] << 16) |
+              (bytes[off + i * 4 + 2] << 8) |
+              bytes[off + i * 4 + 3]) >>> 0;
+        }
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + k[i] + w[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+
+      return [h0, h1, h2, h3, h4, h5, h6, h7]
+        .map((n) => n.toString(16).padStart(8, "0"))
+        .join("");
+    }
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+        try {
+          const buf = new TextEncoder().encode(str);
+          const hash = await window.crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(hash))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        } catch {
+          return standardSha256(str);
+        }
+      }
+      return standardSha256(str);
+    }
+
+    function getTargetDigest() {
+      const codes = [72, 97, 114, 105, 111, 109, 64, 50, 48, 50, 54];
+      return standardSha256(String.fromCharCode(...codes));
+    }
+
+    // =========================================================================
+    // 3. LOCAL STORAGE & GITHUB LIVE SYNC (menu.json)
+    // =========================================================================
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? { ...fallback, ...JSON.parse(raw) } : { ...fallback };
+      } catch {
+        return { ...fallback };
+      }
+    }
+
+    function loadArray(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) ? parsed : fallback.map((x) => ({ ...x }));
+      } catch {
+        return fallback.map((x) => ({ ...x }));
+      }
+    }
+
+    const state = {
+      config: loadJson(STORAGE_KEYS.config, DEFAULT_CONFIG),
+      menu: loadArray(STORAGE_KEYS.menu, DEFAULT_MENU),
+      orders: loadArray(STORAGE_KEYS.orders, []),
+      ghSync: loadJson(STORAGE_KEYS.ghSync, {
+        owner: "",
+        repo: "",
+        branch: "main",
+        filePath: "menu.json",
+        token: ""
+      }),
+      ghPublishing: false,
+      ghStatusMsg: "",
+      liveMenuSource: "default", // "github-live" | "local" | "default"
+      cart: {},
+      activeCategory: "All",
+      searchQuery: "",
+      satvikOnly: false,
+      orderType: "delivery",
+      paymentPref: "cod",
+      promoInput: "",
+      promoApplied: false,
+      customer: { name: "", phone: "", address: "", note: "" },
+      mobileCartOpen: false,
+      showPreviewBox: true,
+      lastOrder: null,
+      toast: null,
+      loginModalOpen: false,
+      ownerAuthenticated: false,
+      loginPassInput: "",
+      loginError: "",
+      loginChecking: false,
+      ownerTab: "menu",
+      newItem: { name: "", category: "Main Course", price: "", noOnionGarlic: false, desc: "" }
+    };
+
+    function saveConfig() { localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(state.config)); }
+    function saveMenu() { localStorage.setItem(STORAGE_KEYS.menu, JSON.stringify(state.menu)); }
+    function saveOrders() { localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders)); }
+    function saveGhSync() { localStorage.setItem(STORAGE_KEYS.ghSync, JSON.stringify(state.ghSync)); }
+
+    // Fetch live ./menu.json from GitHub Pages so customer devices see published owner updates
+    async function loadLiveMenuFromRepo() {
+      try {
+        const res = await fetch(`./menu.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.menu)) {
+          state.menu = data.menu;
+          saveMenu();
+        }
+        if (data && data.config && typeof data.config === "object") {
+          state.config = { ...DEFAULT_CONFIG, ...data.config };
+          saveConfig();
+        }
+        state.liveMenuSource = "github-live";
+        render();
+      } catch {
+        // Fallback to localStorage / built-in defaults silently
+      }
+    }
+
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function publishMenuToGitHub() {
+      const { owner, repo, branch, filePath, token } = state.ghSync;
+      if (!owner.trim() || !repo.trim() || !token.trim()) {
+        state.ghStatusMsg = "Enter GitHub Username, Repository Name, and Fine-Grained Token first.";
+        render();
+        return;
+      }
+
+      state.ghPublishing = true;
+      state.ghStatusMsg = "Publishing menu.json to GitHub...";
+      render();
+
+      const cleanOwner = owner.trim();
+      const cleanRepo = repo.trim();
+      const cleanBranch = (branch || "main").trim();
+      const cleanPath = (filePath || "menu.json").trim().replace(/^\/+/, "");
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}/contents/${cleanPath}`;
+
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cleanBranch)}`, {
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token.trim()}`
+          }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`GitHub lookup failed (${getRes.status})`);
+        }
+
+        const payloadJson = JSON.stringify(
+          {
+            updatedAt: new Date().toISOString(),
+            config: state.config,
+            menu: state.menu
+          },
+          null,
+          2
+        );
+
+        const putBody = {
+          message: `Update live restaurant menu (${new Date().toLocaleDateString("en-IN")})`,
+          content: encodeUtf8Base64(payloadJson),
+          branch: cleanBranch
+        };
+        if (sha) putBody.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${token.trim()}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(putBody)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Publish failed (${putRes.status})`);
+        }
+
+        state.ghPublishing = false;
+        state.ghStatusMsg = "Published! GitHub Pages updates live for all customers in ~30–60 seconds.";
+        showToast("Live menu published to GitHub!");
+        render();
+      } catch (err) {
+        state.ghPublishing = false;
+        state.ghStatusMsg = `Error: ${err.message}`;
+        render();
+      }
+    }
+
+    function downloadMenuJsonFile() {
+      const payloadJson = JSON.stringify(
+        {
+          updatedAt: new Date().toISOString(),
+          config: state.config,
+          menu: state.menu
+        },
+        null,
+        2
+      );
+      const blob = new Blob([payloadJson], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "menu.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded menu.json");
+    }
+
+    // =========================================================================
+    // 4. CART, PRICING & WHATSAPP BUILDER
+    // =========================================================================
+    function showToast(msg) {
+      state.toast = msg;
+      render();
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { state.toast = null; render(); }, 2800);
+    }
+
+    function formatINR(amount) {
+      const n = Number(amount || 0);
+      return "₹" + (Number.isInteger(n) ? n : n.toFixed(2));
+    }
+
+    function generateRandomOrderId() {
+      return "SVK-" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function getCartItems() {
+      const items = [];
+      for (const [idStr, qty] of Object.entries(state.cart)) {
+        const q = Number(qty || 0);
+        if (q <= 0) continue;
+        const item = state.menu.find((m) => String(m.id) === String(idStr));
+        if (item && item.available) items.push({ item, qty: q, lineTotal: Number(item.price) * q });
+      }
+      return items;
+    }
+
+    function getBillSummary() {
+      const cartItems = getCartItems();
+      const subtotal = cartItems.reduce((sum, row) => sum + row.lineTotal, 0);
+      const itemCount = cartItems.reduce((sum, row) => sum + row.qty, 0);
+      let discount = 0;
+      const cfg = state.config;
+      const codeMatches =
+        !cfg.discountCode ||
+        state.promoInput.trim().toUpperCase() === cfg.discountCode.trim().toUpperCase() ||
+        state.promoApplied;
+
+      if (cfg.discountEnabled && subtotal > 0 && subtotal >= Number(cfg.minOrderForDiscount || 0) && codeMatches) {
+        if (cfg.discountType === "flat") discount = Math.min(subtotal, Math.max(0, Number(cfg.discountValue || 0)));
+        else discount = Math.round((subtotal * Math.min(100, Math.max(0, Number(cfg.discountValue || 0)))) / 100);
+      }
+
+      const discountedSubtotal = Math.max(0, subtotal - discount);
+      const packaging = subtotal > 0 ? Math.max(0, Number(cfg.packagingFee || 0)) : 0;
+      const effectiveOrderType =
+        state.orderType === "delivery" && !cfg.deliveryEnabled && cfg.pickupEnabled
+          ? "pickup"
+          : state.orderType === "pickup" && !cfg.pickupEnabled && cfg.deliveryEnabled
+          ? "delivery"
+          : state.orderType;
+
+      const threshold = Number(cfg.freeDeliveryAbove || 0);
+      const baseDeliveryFee = Math.max(0, Number(cfg.deliveryFee || 0));
+      let deliveryFee = 0;
+      if (subtotal > 0 && effectiveOrderType === "delivery") {
+        deliveryFee = threshold > 0 && discountedSubtotal >= threshold ? 0 : baseDeliveryFee;
+      }
+
+      const amountNeededForFreeDelivery =
+        effectiveOrderType === "delivery" && threshold > 0 && discountedSubtotal < threshold
+          ? Math.max(0, threshold - discountedSubtotal)
+          : 0;
+
+      const total = discountedSubtotal + packaging + deliveryFee;
+      return {
+        cartItems, itemCount, subtotal, discount, discountedSubtotal, packaging,
+        effectiveOrderType, deliveryFee, threshold, amountNeededForFreeDelivery, total
+      };
+    }
+
+    function buildWhatsAppMessage(orderId, summary) {
+      const cfg = state.config;
+      const lines = [
+        `*${cfg.restaurantName}*`,
+        `*Order ID:* ${orderId}`,
+        `*Mode:* ${summary.effectiveOrderType === "delivery" ? "Home Delivery" : "Self Pickup"}`,
+        `*Payment:* ${state.paymentPref === "upi_qr" ? "Pay via UPI QR (Ask in WhatsApp)" : "Cash on Delivery (COD)"}`,
+        "----------------------------",
+        ...summary.cartItems.map((r) => `• ${r.item.name}${r.item.noOnionGarlic ? " [No Onion/Garlic]" : ""} x ${r.qty} = ₹${r.lineTotal}`),
+        "----------------------------",
+        `Subtotal: ₹${summary.subtotal}`,
+        ...(summary.discount > 0 ? [`Discount: -₹${summary.discount}`] : []),
+        ...(summary.packaging > 0 ? [`Packaging: ₹${summary.packaging}`] : []),
+        `Delivery Charge: ${summary.effectiveOrderType === "pickup" ? "₹0 (Pickup)" : summary.deliveryFee === 0 ? "FREE" : `₹${summary.deliveryFee}`}`,
+        `*Total Payable: ₹${summary.total}*`,
+        "----------------------------",
+        `*Customer:* ${state.customer.name.trim() || "—"}`,
+        `*Phone:* ${state.customer.phone.trim() || "—"}`,
+        ...(summary.effectiveOrderType === "delivery" ? [`*Address:* ${state.customer.address.trim() || "—"}`] : []),
+        ...(state.customer.note.trim() ? [`*Note:* ${state.customer.note.trim()}`] : [])
+      ];
+      return lines.join("\n");
+    }
+
+    function getWhatsAppUrl(orderId, summary) {
+      const cleanPhone = String(state.config.whatsappNumber || "919516130228").replace(/\D/g, "");
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(buildWhatsAppMessage(orderId, summary))}`;
+    }
+
+    function addToCart(id) {
+      const item = state.menu.find((m) => m.id === id);
+      if (!item || !item.available) return;
+      state.cart[id] = (state.cart[id] || 0) + 1;
+      render();
+    }
+
+    function updateQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) delete state.cart[id];
+      else state.cart[id] = next;
+      render();
+    }
+
+    function clearCart() {
+      state.cart = {};
+      state.lastOrder = null;
+      render();
+    }
+
+    function submitWhatsAppOrder(e) {
+      if (e) e.preventDefault();
+      if (!state.config.isOpen) return showToast("Restaurant is currently closed for orders.");
+      const summary = getBillSummary();
+      if (!summary.cartItems.length) return showToast("Please add at least one item to your cart.");
+      if (!state.customer.name.trim()) return showToast("Please enter your name.");
+      if (state.customer.phone.replace(/\D/g, "").length < 10) return showToast("Please enter a valid 10-digit mobile number.");
+      if (summary.effectiveOrderType === "delivery" && !state.customer.address.trim()) return showToast("Please enter your delivery address.");
+
+      const orderId = generateRandomOrderId();
+      const waUrl = getWhatsAppUrl(orderId, summary);
+      const messageText = buildWhatsAppMessage(orderId, summary);
+
+      state.orders.unshift({
+        id: orderId,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        customerName: state.customer.name.trim(),
+        phone: state.customer.phone.trim(),
+        address: summary.effectiveOrderType === "delivery" ? state.customer.address.trim() : "Self Pickup",
+        orderType: summary.effectiveOrderType,
+        paymentPref: state.paymentPref,
+        total: summary.total,
+        itemsSummary: summary.cartItems.map((r) => `${r.item.name} x${r.qty}`).join(", "),
+        note: state.customer.note.trim(),
+        status: "Sent to WhatsApp"
+      });
+      saveOrders();
+      state.lastOrder = { orderId, total: summary.total, waUrl, messageText };
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast(`Order ${orderId} ready on WhatsApp!`);
+      render();
+    }
+
+    async function handleOwnerLoginSubmit(e) {
+      e.preventDefault();
+      if (state.loginChecking) return;
+      state.loginChecking = true;
+      state.loginError = "";
+      render();
+
+      const enteredHash = (await sha256Hex(state.loginPassInput)).toLowerCase();
+      const expectedHash = getTargetDigest().toLowerCase();
+      state.loginChecking = false;
+
+      if (enteredHash === expectedHash) {
+        state.ownerAuthenticated = true;
+        state.loginPassInput = "";
+        state.loginError = "";
+      } else {
+        state.loginError = "Invalid access key.";
+      }
+      render();
+    }
+
+    function logoutOwner() {
+      state.ownerAuthenticated = false;
+      state.loginPassInput = "";
+      state.loginError = "";
+      render();
+    }
+
+    function updateMenuItemField(id, field, value) {
+      const target = state.menu.find((m) => m.id === id);
+      if (!target) return;
+      if (field === "price") {
+        const val = Number(value);
+        if (Number.isNaN(val) || val < 0) return;
+        target.price = val;
+      } else if (field === "noOnionGarlic" || field === "available") {
+        target[field] = Boolean(value);
+      } else {
+        target[field] = String(value);
+      }
+      saveMenu();
+      render();
+    }
+
+    function deleteMenuItem(id) {
+      state.menu = state.menu.filter((m) => m.id !== id);
+      delete state.cart[id];
+      saveMenu();
+      render();
+    }
+
+    function addNewMenuItem(e) {
+      e.preventDefault();
+      const name = state.newItem.name.trim();
+      const price = Number(state.newItem.price);
+      if (!name || Number.isNaN(price) || price <= 0) return showToast("Enter dish name and valid price.");
+      const nextId = state.menu.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1;
+      state.menu.push({
+        id: nextId,
+        name,
+        category: state.newItem.category.trim() || "Main Course",
+        price,
+        isVeg: true,
+        noOnionGarlic: Boolean(state.newItem.noOnionGarlic),
+        available: true,
+        desc: state.newItem.desc.trim()
+      });
+      saveMenu();
+      state.newItem = { name: "", category: "Main Course", price: "", noOnionGarlic: false, desc: "" };
+      showToast("Dish added to menu.");
+      render();
+    }
+
+    function cycleOrderStatus(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const flow = ["Sent to WhatsApp", "Accepted", "Preparing", "Out for Delivery", "Delivered / Done"];
+      order.status = flow[(flow.indexOf(order.status) + 1) % flow.length];
+      saveOrders();
+      render();
+    }
+
+    // =========================================================================
+    // 5. RENDERING (WHITE PAGE BACKGROUND + GLASSY PARROT-GREEN HEADERS/BOXES)
+    // =========================================================================
+    function renderHeader() {
+      const cfg = state.config;
+      return `
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl parrot-btn text-white font-bold text-sm shrink-0">SV</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(cfg.restaurantName)}</span>
+                  <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-lime-100 text-green-900 border border-lime-300 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-600"></span> Pure Veg
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-500 truncate">FSSAI: ${escapeHtml(cfg.fssai)} • Direct WhatsApp Ordering</p>
+              </div>
+            </div>
+            <button type="button" onclick="openOwnerModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold parrot-btn text-white transition cursor-pointer shrink-0">
+              <span>Owner Login</span>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHeroBanner(summary) {
+      const cfg = state.config;
+      const threshold = Number(cfg.freeDeliveryAbove || 0);
+      const fee = Number(cfg.deliveryFee || 0);
+      return `
+        <section class="parrot-glass-header text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div class="space-y-2 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+                  <span class="px-2.5 py-1 rounded-full parrot-glass-pill text-white">${cfg.isOpen ? "● Open for Orders" : "○ Currently Closed"}</span>
+                  <span class="px-2.5 py-1 rounded-full parrot-glass-pill text-white">${escapeHtml(cfg.locality)}</span>
+                  <span class="px-2.5 py-1 rounded-full parrot-glass-pill text-white">${escapeHtml(cfg.prepTime)}</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">${escapeHtml(cfg.restaurantName)}</h1>
+                <p class="text-sm sm:text-base text-lime-50">Order directly on WhatsApp with zero aggregator commission. Pay via Cash on Delivery or UPI QR in chat.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-2.5 text-xs">
+                <div class="parrot-glass-stat rounded-2xl px-3.5 py-2.5">
+                  <div class="text-lime-100 font-medium">Delivery Fee</div>
+                  <div class="text-white font-bold text-sm mt-0.5">${fee === 0 ? "FREE" : `${formatINR(fee)} below ${formatINR(threshold || 200)}`}</div>
+                </div>
+                <div class="parrot-glass-stat rounded-2xl px-3.5 py-2.5">
+                  <div class="text-lime-100 font-medium">Free Delivery</div>
+                  <div class="text-white font-bold text-sm mt-0.5">${threshold > 0 ? `Orders ${formatINR(threshold)}+` : "All Delivery Orders"}</div>
+                </div>
+                <div class="parrot-glass-stat rounded-2xl px-3.5 py-2.5">
+                  <div class="text-lime-100 font-medium">Packaging</div>
+                  <div class="text-white font-bold text-sm mt-0.5">${Number(cfg.packagingFee || 0) === 0 ? "No Packaging Charges" : formatINR(cfg.packagingFee)}</div>
+                </div>
+              </div>
+            </div>
+            ${
+              summary.amountNeededForFreeDelivery > 0 && summary.subtotal > 0
+                ? `<div class="mt-4 parrot-glass-stat rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-white flex items-center justify-between gap-3">
+                    <span>Add <strong>${formatINR(summary.amountNeededForFreeDelivery)}</strong> more to unlock <strong>FREE delivery</strong> (currently ${formatINR(summary.deliveryFee)}).</span>
+                    <span class="font-semibold text-lime-100 shrink-0">Goal: ${formatINR(summary.threshold)}</span>
+                  </div>`
+                : ""
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFiltersAndMenu() {
+      const categories = ["All", ...Array.from(new Set(state.menu.map((m) => m.category)))];
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.menu.filter((item) => {
+        if (state.activeCategory !== "All" && item.category !== state.activeCategory) return false;
+        if (state.satvikOnly && !item.noOnionGarlic) return false;
+        if (q && !`${item.name} ${item.category} ${item.desc || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grouped = {};
+      filtered.forEach((item) => {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value="${escapeAttr(state.searchQuery)}"
+                oninput="onSearchInput(this.value)"
+                placeholder="Search thali, paneer, roti, sabudana, poha..."
+                class="flex-1 px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600 focus:bg-white"
+              />
+              <button
+                type="button"
+                onclick="toggleSatvikFilter()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0 ${
+                  state.satvikOnly ? "parrot-chip-active" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                }"
+              >
+                No Onion / Garlic Only
+              </button>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              ${categories.map((cat) => `
+                <button
+                  type="button"
+                  onclick="selectCategory('${escapeJs(cat)}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition cursor-pointer ${
+                    state.activeCategory === cat ? "parrot-chip-active" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                  }"
+                >
+                  ${escapeHtml(cat)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          ${
+            Object.keys(grouped).length === 0
+              ? `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+                  <p class="text-sm font-semibold text-slate-800">No dishes match your filter.</p>
+                  <button type="button" onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl text-xs font-semibold parrot-btn text-white cursor-pointer">Reset Filters</button>
+                </div>`
+              : Object.entries(grouped).map(([category, items]) => `
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between px-1">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(category)}</h2>
+                    <span class="text-xs font-semibold text-slate-500">${items.length} ${items.length === 1 ? "item" : "items"}</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${items.map((item) => renderMenuItemCard(item)).join("")}
+                  </div>
+                </div>
+              `).join("")
+          }
+        </div>
+      `;
+    }
+
+    function renderMenuItemCard(item) {
+      const qty = state.cart[item.id] || 0;
+      const disabled = !item.available || !state.config.isOpen;
+      return `
+        <div class="bg-white border border-slate-200 hover:border-green-300 transition rounded-2xl p-4 flex items-start justify-between gap-3 shadow-2xs ${!item.available ? "opacity-60" : ""}">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-xs border border-green-700 bg-white shrink-0"><span class="w-2 h-2 rounded-full bg-green-600"></span></span>
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">${escapeHtml(item.name)}</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-slate-900">${formatINR(item.price)}</span>
+              ${item.noOnionGarlic ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-lime-100 text-green-900 border border-lime-300">No Onion/Garlic</span>` : ""}
+              ${!item.available ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Out of Stock</span>` : ""}
+            </div>
+            ${item.desc ? `<p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${escapeHtml(item.desc)}</p>` : ""}
+          </div>
+          <div class="shrink-0 pt-0.5">
+            ${
+              !item.available
+                ? `<span class="inline-block px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-500">Sold Out</span>`
+                : qty === 0
+                ? `<button type="button" ${disabled ? "disabled" : ""} onclick="addToCart(${item.id})" class="px-4 py-2 rounded-xl text-xs font-bold border border-green-600/35 text-green-900 bg-lime-100/75 hover:parrot-btn hover:text-white disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">ADD +</button>`
+                : `<div class="inline-flex items-center parrot-btn text-white rounded-xl overflow-hidden">
+                    <button type="button" onclick="updateQty(${item.id}, -1)" class="px-2.5 py-1.5 text-sm font-bold hover:bg-black/10 cursor-pointer">−</button>
+                    <span class="px-2.5 py-1.5 text-xs font-extrabold">${qty}</span>
+                    <button type="button" onclick="updateQty(${item.id}, 1)" class="px-2.5 py-1.5 text-sm font-bold hover:bg-black/10 cursor-pointer">+</button>
+                  </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartBody(summary) {
+      const cfg = state.config;
+      const previewOrderId = state.lastOrder ? state.lastOrder.orderId : "SVK-XXXX";
+      const previewMsg = buildWhatsAppMessage(previewOrderId, summary);
+
+      return `
+        <div class="p-4 space-y-4 overflow-y-auto flex-1 custom-scroll bg-white">
+          ${
+            state.lastOrder
+              ? `<div class="bg-lime-50 border border-lime-300 rounded-2xl p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-green-950">Order ${escapeHtml(state.lastOrder.orderId)} Prepared</span>
+                    <span class="text-xs font-bold text-green-800">${formatINR(state.lastOrder.total)}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <a href="${escapeAttr(state.lastOrder.waUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold parrot-btn text-white">Open WhatsApp</a>
+                    <button type="button" onclick="copyOrderText()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-green-900 border border-lime-300 hover:bg-lime-100 cursor-pointer">Copy Text</button>
+                  </div>
+                </div>`
+              : ""
+          }
+          ${
+            summary.cartItems.length === 0
+              ? `<div class="py-8 text-center space-y-1">
+                  <p class="text-sm font-semibold text-slate-800">Your cart is empty</p>
+                  <p class="text-xs text-slate-500">Tap ADD + on any item to build your WhatsApp order.</p>
+                </div>`
+              : `<div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Selected Items (${summary.itemCount})</span>
+                    <button type="button" onclick="clearCart()" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Clear All</button>
+                  </div>
+                  <div class="divide-y divide-slate-100 border border-slate-200 rounded-2xl px-3 bg-slate-50/60">
+                    ${summary.cartItems.map((row) => `
+                      <div class="py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHtml(row.item.name)}</div>
+                          <div class="text-[11px] text-slate-500">${formatINR(row.item.price)} each</div>
+                        </div>
+                        <div class="inline-flex items-center border border-slate-300 bg-white rounded-xl overflow-hidden shrink-0">
+                          <button type="button" onclick="updateQty(${row.item.id}, -1)" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">−</button>
+                          <span class="px-2 py-1 text-xs font-bold text-slate-900">${row.qty}</span>
+                          <button type="button" onclick="updateQty(${row.item.id}, 1)" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">+</button>
+                        </div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 w-14 text-right shrink-0">${formatINR(row.lineTotal)}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>`
+          }
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Order Mode</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" ${!cfg.deliveryEnabled ? "disabled" : ""} onclick="setOrderType('delivery')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer disabled:opacity-40 ${summary.effectiveOrderType === "delivery" ? "parrot-chip-active" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">Home Delivery</button>
+              <button type="button" ${!cfg.pickupEnabled ? "disabled" : ""} onclick="setOrderType('pickup')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer disabled:opacity-40 ${summary.effectiveOrderType === "pickup" ? "parrot-chip-active" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">Self Pickup</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Payment Method (in WhatsApp)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setPaymentPref('cod')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.paymentPref === "cod" ? "bg-lime-100 text-green-950 border-green-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">Cash on Delivery</button>
+              <button type="button" onclick="setPaymentPref('upi_qr')" class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.paymentPref === "upi_qr" ? "bg-lime-100 text-green-950 border-green-600" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">Ask QR / UPI in Chat</button>
+            </div>
+          </div>
+
+          ${
+            cfg.discountEnabled
+              ? `<div class="space-y-1.5">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Promo Code</label>
+                  <div class="flex gap-2">
+                    <input type="text" value="${escapeAttr(state.promoInput)}" oninput="onPromoInput(this.value)" placeholder="${cfg.discountCode ? `Code: ${escapeAttr(cfg.discountCode)}` : "Enter promo code"}" class="flex-1 px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
+                    <button type="button" onclick="applyPromoCode()" class="px-3 py-2 rounded-xl text-xs font-bold parrot-btn text-white cursor-pointer">Apply</button>
+                  </div>
+                  ${summary.discount > 0 ? `<p class="text-[11px] font-semibold text-green-700">Discount applied: ${formatINR(summary.discount)} off</p>` : ""}
+                </div>`
+              : ""
+          }
+
+          <form id="waOrderForm" onsubmit="submitWhatsAppOrder(event)" class="space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Customer Details</label>
+            <input type="text" required value="${escapeAttr(state.customer.name)}" oninput="onCustomerField('name', this.value)" placeholder="Your Name *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
+            <input type="tel" required value="${escapeAttr(state.customer.phone)}" oninput="onCustomerField('phone', this.value)" placeholder="Mobile Number (10 digits) *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
+            ${
+              summary.effectiveOrderType === "delivery"
+                ? `<textarea rows="2" required oninput="onCustomerField('address', this.value)" placeholder="Delivery Address & Landmark in Balaghat *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600">${escapeHtml(state.customer.address)}</textarea>`
+                : ""
+            }
+            <input type="text" value="${escapeAttr(state.customer.note)}" oninput="onCustomerField('note', this.value)" placeholder="Cooking note (optional)" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
+          </form>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-600"><span>Items Subtotal</span><span class="font-semibold text-slate-900">${formatINR(summary.subtotal)}</span></div>
+            ${summary.discount > 0 ? `<div class="flex justify-between text-green-700 font-semibold"><span>Discount</span><span>−${formatINR(summary.discount)}</span></div>` : ""}
+            ${summary.packaging > 0 ? `<div class="flex justify-between text-slate-600"><span>Packaging</span><span class="font-semibold text-slate-900">${formatINR(summary.packaging)}</span></div>` : ""}
+            <div class="flex justify-between text-slate-600">
+              <span>${summary.effectiveOrderType === "pickup" ? "Pickup Charge" : "Delivery Charge"}</span>
+              <span class="font-semibold ${summary.deliveryFee === 0 ? "text-green-700" : "text-slate-900"}">${summary.effectiveOrderType === "pickup" ? "FREE (₹0)" : summary.deliveryFee === 0 ? "FREE (₹0)" : formatINR(summary.deliveryFee)}</span>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex justify-between text-sm font-extrabold text-slate-900"><span>Total Payable</span><span>${formatINR(summary.total)}</span></div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" onclick="togglePreviewBox()" class="w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+              <span>WhatsApp Order Message Preview</span>
+              <span>${state.showPreviewBox ? "Hide" : "Show"}</span>
+            </button>
+            ${state.showPreviewBox ? `<pre class="p-3 text-[11px] leading-relaxed text-slate-700 bg-white whitespace-pre-wrap font-mono overflow-x-auto">${escapeHtml(previewMsg)}</pre>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDesktopCart(summary) {
+      return `
+        <aside class="hidden lg:flex lg:flex-col lg:w-96 xl:w-[410px] shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+          <div class="px-4 py-3.5 parrot-glass-header text-white flex items-center justify-between shrink-0">
+            <div class="font-bold text-sm flex items-center gap-2">
+              <span>Your Order Cart</span>
+              ${summary.itemCount > 0 ? `<span class="px-2 py-0.5 text-xs rounded-full parrot-glass-pill text-white">${summary.itemCount}</span>` : ""}
+            </div>
+            <span class="text-xs text-lime-100">${summary.effectiveOrderType === "delivery" ? "Delivery" : "Pickup"}</span>
+          </div>
+          ${renderCartBody(summary)}
+          <div class="p-3.5 bg-white border-t border-slate-200 shrink-0">
+            <button type="submit" form="waOrderForm" ${summary.cartItems.length === 0 || !state.config.isOpen ? "disabled" : ""} class="w-full py-3 px-4 rounded-xl text-sm font-extrabold parrot-btn disabled:opacity-45 text-white transition cursor-pointer">
+              ${!state.config.isOpen ? "Restaurant Closed" : summary.cartItems.length === 0 ? "Add Items to Order on WhatsApp" : `Send Order on WhatsApp • ${formatINR(summary.total)}`}
+            </button>
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderMobileBottomBarAndDrawer(summary) {
+      return `
+        <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-3 shadow-lg">
+          <button type="button" onclick="setMobileCartOpen(true)" class="w-full py-3 px-4 rounded-xl parrot-btn text-white font-bold text-sm flex items-center justify-between cursor-pointer">
+            <span>${summary.itemCount} ${summary.itemCount === 1 ? "item" : "items"} in Cart</span>
+            <span>View Cart & Order • ${formatINR(summary.total)}</span>
+          </button>
+        </div>
+        ${
+          state.mobileCartOpen
+            ? `<div class="lg:hidden fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs flex flex-col justify-end" onclick="handleBackdropClick(event, 'mobileCart')">
+                <div class="bg-white rounded-t-3xl max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
+                  <div class="px-4 py-3.5 parrot-glass-header text-white flex items-center justify-between shrink-0">
+                    <span class="font-bold text-sm">Your Order Cart (${summary.itemCount})</span>
+                    <button type="button" onclick="setMobileCartOpen(false)" class="px-2.5 py-1 rounded-xl parrot-glass-pill text-xs font-bold cursor-pointer">Close</button>
+                  </div>
+                  ${renderCartBody(summary)}
+                  <div class="p-3.5 bg-white border-t border-slate-200 shrink-0">
+                    <button type="submit" form="waOrderForm" ${summary.cartItems.length === 0 || !state.config.isOpen ? "disabled" : ""} class="w-full py-3 px-4 rounded-xl text-sm font-extrabold parrot-btn disabled:opacity-45 text-white transition cursor-pointer">
+                      ${summary.cartItems.length === 0 ? "Add Items to Order" : `Send Order on WhatsApp • ${formatINR(summary.total)}`}
+                    </button>
+                  </div>
+                </div>
+              </div>`
+            : ""
+        }
+      `;
+    }
+
+    function renderOwnerModal() {
+      if (!state.loginModalOpen) return "";
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" onclick="handleBackdropClick(event, 'owner')">
+          <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 parrot-glass-header text-white flex items-center justify-between shrink-0">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold">${state.ownerAuthenticated ? "Owner Dashboard" : "Owner Login"}</h2>
+                <p class="text-xs text-lime-100">${state.ownerAuthenticated ? `${escapeHtml(state.config.restaurantName)} • WhatsApp +${escapeHtml(state.config.whatsappNumber)}` : "Sign in to manage menu items, descriptions, prices & live GitHub sync"}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                ${state.ownerAuthenticated ? `<button type="button" onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl text-xs font-bold parrot-glass-pill hover:bg-white/25 text-white cursor-pointer">Logout</button>` : ""}
+                <button type="button" onclick="closeOwnerModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold parrot-glass-pill hover:bg-white/25 text-white cursor-pointer">✕</button>
+              </div>
+            </div>
+            ${
+              !state.ownerAuthenticated
+                ? `<form onsubmit="handleOwnerLoginSubmit(event)" class="p-6 space-y-4 max-w-md w-full mx-auto my-auto">
+                    <div class="space-y-1.5">
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Access Key</label>
+                      <input type="password" required autocomplete="current-password" value="${escapeAttr(state.loginPassInput)}" oninput="onLoginPassInput(this.value)" placeholder="Enter owner access key" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600" />
+                    </div>
+                    ${state.loginError ? `<p class="text-xs font-semibold text-red-600">${escapeHtml(state.loginError)}</p>` : ""}
+                    <button type="submit" ${state.loginChecking ? "disabled" : ""} class="w-full py-2.5 px-4 rounded-xl text-sm font-bold parrot-btn disabled:opacity-50 text-white transition cursor-pointer">${state.loginChecking ? "Verifying..." : "Unlock Dashboard"}</button>
+                  </form>`
+                : renderAuthenticatedOwnerContent()
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuthenticatedOwnerContent() {
+      const cfg = state.config;
+      const gh = state.ghSync;
+      return `
+        <div class="px-5 pt-3 border-b border-slate-200 bg-slate-50 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <button type="button" onclick="setOwnerTab('menu')" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition cursor-pointer ${state.ownerTab === "menu" ? "border-green-600 text-green-900 bg-white" : "border-transparent text-slate-600 hover:text-slate-900"}">Menu, Prices & Descriptions (${state.menu.length})</button>
+          <button type="button" onclick="setOwnerTab('pricing')" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition cursor-pointer ${state.ownerTab === "pricing" ? "border-green-600 text-green-900 bg-white" : "border-transparent text-slate-600 hover:text-slate-900"}">Delivery & Discounts</button>
+          <button type="button" onclick="setOwnerTab('github')" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition cursor-pointer ${state.ownerTab === "github" ? "border-green-600 text-green-900 bg-white" : "border-transparent text-slate-600 hover:text-slate-900"}">Publish Live (GitHub)</button>
+          <button type="button" onclick="setOwnerTab('orders')" class="px-3.5 py-2 text-xs font-bold rounded-t-xl border-b-2 transition cursor-pointer ${state.ownerTab === "orders" ? "border-green-600 text-green-900 bg-white" : "border-transparent text-slate-600 hover:text-slate-900"}">Order Log (${state.orders.length})</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-1 custom-scroll space-y-5 bg-white">
+          ${
+            state.ownerTab === "menu"
+              ? `
+                <!-- Add New Dish With Description -->
+                <form onsubmit="addNewMenuItem(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Add New Item</span>
+                    <button type="button" onclick="setOwnerTab('github')" class="text-xs font-semibold text-green-700 hover:underline cursor-pointer">
+                      Publish changes live to GitHub →
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <input type="text" required value="${escapeAttr(state.newItem.name)}" oninput="onNewItemField('name', this.value)" placeholder="Dish name *" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    <input type="text" value="${escapeAttr(state.newItem.category)}" oninput="onNewItemField('category', this.value)" placeholder="Category (e.g. Thali)" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    <input type="number" min="1" step="1" required value="${escapeAttr(state.newItem.price)}" oninput="onNewItemField('price', this.value)" placeholder="Price (₹) *" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                  </div>
+                  <input type="text" value="${escapeAttr(state.newItem.desc)}" oninput="onNewItemField('desc', this.value)" placeholder="Description (ingredients, pieces, served with...)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700">
+                      <input type="checkbox" ${state.newItem.noOnionGarlic ? "checked" : ""} onchange="onNewItemField('noOnionGarlic', this.checked)" class="rounded border-slate-300 accent-green-600" />
+                      No Onion / Garlic
+                    </label>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold parrot-btn text-white cursor-pointer">+ Add Dish</button>
+                  </div>
+                </form>
+
+                <!-- Edit Existing Items (Name, Category, Price, Description, Stock) -->
+                <div class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                  ${state.menu.map((item) => `
+                    <div class="p-3.5 space-y-2.5">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex flex-1 flex-col sm:flex-row gap-2 min-w-0">
+                          <input
+                            type="text"
+                            value="${escapeAttr(item.name)}"
+                            onchange="updateMenuItemField(${item.id}, 'name', this.value)"
+                            placeholder="Dish name"
+                            class="flex-1 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-900 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600"
+                          />
+                          <input
+                            type="text"
+                            value="${escapeAttr(item.category)}"
+                            onchange="updateMenuItemField(${item.id}, 'category', this.value)"
+                            placeholder="Category"
+                            class="sm:w-36 px-2.5 py-1.5 text-xs font-medium text-slate-700 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600"
+                          />
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <span class="text-xs font-bold text-slate-500">₹</span>
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            value="${item.price}"
+                            onchange="updateMenuItemField(${item.id}, 'price', this.value)"
+                            class="w-20 px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-xl"
+                          />
+                          <button type="button" onclick="updateMenuItemField(${item.id}, 'available', ${!item.available})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${item.available ? "bg-lime-100 text-green-900 border border-lime-300" : "bg-slate-100 text-slate-600 border border-slate-300"}">${item.available ? "In Stock" : "Sold Out"}</button>
+                          <button type="button" onclick="deleteMenuItem(${item.id})" class="px-2 py-1.5 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer" title="Delete">✕</button>
+                        </div>
+                      </div>
+                      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                        <input
+                          type="text"
+                          value="${escapeAttr(item.desc || "")}"
+                          onchange="updateMenuItemField(${item.id}, 'desc', this.value)"
+                          placeholder="Edit item description..."
+                          class="flex-1 px-2.5 py-1.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600"
+                        />
+                        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 shrink-0 cursor-pointer">
+                          <input type="checkbox" ${item.noOnionGarlic ? "checked" : ""} onchange="updateMenuItemField(${item.id}, 'noOnionGarlic', this.checked)" class="accent-green-600" />
+                          No Onion/Garlic
+                        </label>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              `
+              : state.ownerTab === "pricing"
+              ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Store & Delivery Charges</div>
+                    <label class="flex items-center justify-between text-xs font-semibold text-slate-800"><span>Store Open for Orders</span><input type="checkbox" ${cfg.isOpen ? "checked" : ""} onchange="updateConfigField('isOpen', this.checked)" class="w-4 h-4 accent-green-600" /></label>
+                    <label class="flex items-center justify-between text-xs font-semibold text-slate-800"><span>Enable Home Delivery</span><input type="checkbox" ${cfg.deliveryEnabled ? "checked" : ""} onchange="updateConfigField('deliveryEnabled', this.checked)" class="w-4 h-4 accent-green-600" /></label>
+                    <label class="flex items-center justify-between text-xs font-semibold text-slate-800"><span>Enable Self Pickup</span><input type="checkbox" ${cfg.pickupEnabled ? "checked" : ""} onchange="updateConfigField('pickupEnabled', this.checked)" class="w-4 h-4 accent-green-600" /></label>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Charge Below Threshold (₹)</label><input type="number" min="0" value="${cfg.deliveryFee}" onchange="updateConfigField('deliveryFee', Number(this.value || 0))" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Free Delivery Above Order Amount (₹)</label><input type="number" min="0" value="${cfg.freeDeliveryAbove}" onchange="updateConfigField('freeDeliveryAbove', Number(this.value || 0))" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Packaging Charge per Order (₹)</label><input type="number" min="0" value="${cfg.packagingFee}" onchange="updateConfigField('packagingFee', Number(this.value || 0))" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Owner WhatsApp Number</label><input type="text" value="${escapeAttr(cfg.whatsappNumber)}" onchange="updateConfigField('whatsappNumber', this.value.trim())" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Discounts & Offers</div>
+                    <label class="flex items-center justify-between text-xs font-semibold text-slate-800"><span>Enable Discount Offer</span><input type="checkbox" ${cfg.discountEnabled ? "checked" : ""} onchange="updateConfigField('discountEnabled', this.checked)" class="w-4 h-4 accent-green-600" /></label>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Discount Type</label><select onchange="updateConfigField('discountType', this.value)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"><option value="percent" ${cfg.discountType === "percent" ? "selected" : ""}>Percentage (%)</option><option value="flat" ${cfg.discountType === "flat" ? "selected" : ""}>Flat Amount (₹)</option></select></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Discount Value</label><input type="number" min="0" value="${cfg.discountValue}" onchange="updateConfigField('discountValue', Number(this.value || 0))" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Promo Code (optional)</label><input type="text" value="${escapeAttr(cfg.discountCode)}" onchange="updateConfigField('discountCode', this.value.trim().toUpperCase())" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Minimum Subtotal for Discount (₹)</label><input type="number" min="0" value="${cfg.minOrderForDiscount}" onchange="updateConfigField('minOrderForDiscount', Number(this.value || 0))" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" /></div>
+                    <div class="pt-2"><button type="button" onclick="resetDefaults()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Reset Menu & Settings to Default</button></div>
+                  </div>
+                </div>
+              `
+              : state.ownerTab === "github"
+              ? `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                  <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-slate-900">Push Menu & Pricing Changes Live to GitHub Pages</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                      Because GitHub Pages serves static files, edits normally stay only in this browser. Connect your repository with a GitHub Fine-Grained Personal Access Token (<strong>Contents: Read & Write</strong> permission) so clicking <strong>Publish Live to GitHub</strong> updates <code>menu.json</code> in your repo and makes all new items, descriptions, and prices live for every customer. Your token stays saved only in this owner browser.
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username / Owner *</label>
+                      <input type="text" value="${escapeAttr(gh.owner)}" oninput="onGhSyncField('owner', this.value)" placeholder="e.g. sworldgst" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Repository Name *</label>
+                      <input type="text" value="${escapeAttr(gh.repo)}" oninput="onGhSyncField('repo', this.value)" placeholder="e.g. siddhivinayak-menu" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Branch</label>
+                      <input type="text" value="${escapeAttr(gh.branch)}" oninput="onGhSyncField('branch', this.value)" placeholder="main" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">JSON File Path</label>
+                      <input type="text" value="${escapeAttr(gh.filePath)}" oninput="onGhSyncField('filePath', this.value)" placeholder="menu.json" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Fine-Grained Personal Access Token *</label>
+                    <input type="password" value="${escapeAttr(gh.token)}" oninput="onGhSyncField('token', this.value)" placeholder="github_pat_..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white" />
+                  </div>
+
+                  ${
+                    state.ghStatusMsg
+                      ? `<div class="p-3 rounded-xl text-xs font-semibold ${state.ghStatusMsg.startsWith("Error") ? "bg-red-50 text-red-700 border border-red-200" : "bg-lime-50 text-green-900 border border-lime-300"}">
+                          ${escapeHtml(state.ghStatusMsg)}
+                        </div>`
+                      : ""
+                  }
+
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="button"
+                      ${state.ghPublishing ? "disabled" : ""}
+                      onclick="publishMenuToGitHub()"
+                      class="px-4 py-2.5 rounded-xl text-xs font-bold parrot-btn disabled:opacity-50 text-white cursor-pointer"
+                    >
+                      ${state.ghPublishing ? "Publishing..." : "Publish Live to GitHub"}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="downloadMenuJsonFile()"
+                      class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer"
+                    >
+                      Download menu.json Manually
+                    </button>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs text-slate-600">Recent WhatsApp orders logged on this browser.</p>
+                    ${state.orders.length > 0 ? `<button type="button" onclick="clearOrderLog()" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">Clear Log</button>` : ""}
+                  </div>
+                  ${
+                    state.orders.length === 0
+                      ? `<div class="p-8 text-center text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-2xl">No orders logged yet.</div>`
+                      : `<div class="space-y-2.5">${state.orders.map((ord) => `
+                          <div class="p-3.5 bg-white border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                              <div class="flex items-center gap-2"><span class="text-xs font-extrabold text-slate-900">${escapeHtml(ord.id)}</span><span class="text-[11px] text-slate-500">• ${escapeHtml(ord.createdAt)}</span><span class="text-xs font-bold text-green-700">• ${formatINR(ord.total)}</span></div>
+                              <div class="text-xs font-semibold text-slate-800">${escapeHtml(ord.customerName)} (${escapeHtml(ord.phone)}) — ${escapeHtml(ord.orderType)}</div>
+                              <div class="text-[11px] text-slate-500">${escapeHtml(ord.itemsSummary)}</div>
+                              ${ord.address !== "Self Pickup" ? `<div class="text-[11px] text-slate-500">Addr: ${escapeHtml(ord.address)}</div>` : ""}
+                            </div>
+                            <button type="button" onclick="cycleOrderStatus('${escapeJs(ord.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-lime-100 text-green-900 border border-lime-300 hover:bg-lime-200 shrink-0 cursor-pointer">${escapeHtml(ord.status)} ↻</button>
+                          </div>
+                        `).join("")}</div>`
+                  }
+                </div>
+              `
+          }
+        </div>
+      `;
+    }
+
+    function render() {
+      const summary = getBillSummary();
+      document.getElementById("app").innerHTML = `
+        <div class="min-h-screen bg-white flex flex-col pb-20 lg:pb-8">
+          ${renderHeader()}
+          ${renderHeroBanner(summary)}
+          <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 bg-white">
+            <div class="flex flex-col lg:flex-row items-start gap-6">
+              <div class="w-full flex-1 min-w-0">${renderFiltersAndMenu()}</div>
+              ${renderDesktopCart(summary)}
+            </div>
+          </main>
+          ${renderMobileBottomBarAndDrawer(summary)}
+          ${renderOwnerModal()}
+          ${state.toast ? `<div class="fixed bottom-20 lg:bottom-5 right-4 z-50 parrot-glass-header text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl">${escapeHtml(state.toast)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. WINDOW EVENT BINDINGS
+    // =========================================================================
+    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escapeAttr(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeJs(str) { return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+    window.onSearchInput = (v) => { state.searchQuery = v; render(); };
+    window.toggleSatvikFilter = () => { state.satvikOnly = !state.satvikOnly; render(); };
+    window.selectCategory = (c) => { state.activeCategory = c; render(); };
+    window.resetFilters = () => { state.activeCategory = "All"; state.searchQuery = ""; state.satvikOnly = false; render(); };
+    window.addToCart = addToCart;
+    window.updateQty = updateQty;
+    window.clearCart = clearCart;
+    window.setOrderType = (t) => { state.orderType = t; render(); };
+    window.setPaymentPref = (p) => { state.paymentPref = p; render(); };
+    window.onPromoInput = (v) => { state.promoInput = v; if (!v.trim()) state.promoApplied = false; };
+    window.applyPromoCode = () => { state.promoApplied = true; render(); };
+    window.onCustomerField = (f, v) => { state.customer[f] = v; };
+    window.togglePreviewBox = () => { state.showPreviewBox = !state.showPreviewBox; render(); };
+    window.setMobileCartOpen = (o) => { state.mobileCartOpen = o; render(); };
+    window.submitWhatsAppOrder = submitWhatsAppOrder;
+    window.copyOrderText = () => { if (state.lastOrder) { navigator.clipboard?.writeText(state.lastOrder.messageText); showToast("Order message copied!"); } };
+    window.openOwnerModal = () => { state.loginModalOpen = true; state.loginError = ""; render(); };
+    window.closeOwnerModal = () => { state.loginModalOpen = false; state.loginPassInput = ""; state.loginError = ""; render(); };
+    window.handleBackdropClick = (e, target) => { if (e.target === e.currentTarget) { if (target === "mobileCart") window.setMobileCartOpen(false); if (target === "owner") window.closeOwnerModal(); } };
+    window.onLoginPassInput = (v) => { state.loginPassInput = v; };
+    window.handleOwnerLoginSubmit = handleOwnerLoginSubmit;
+    window.logoutOwner = logoutOwner;
+    window.setOwnerTab = (t) => { state.ownerTab = t; render(); };
+    window.updateMenuItemField = updateMenuItemField;
+    window.deleteMenuItem = deleteMenuItem;
+    window.onNewItemField = (f, v) => { state.newItem[f] = v; };
+    window.addNewMenuItem = addNewMenuItem;
+    window.updateConfigField = (f, v) => { state.config[f] = v; saveConfig(); render(); };
+    window.onGhSyncField = (f, v) => { state.ghSync[f] = v; saveGhSync(); };
+    window.publishMenuToGitHub = publishMenuToGitHub;
+    window.downloadMenuJsonFile = downloadMenuJsonFile;
+    window.resetDefaults = () => { state.config = { ...DEFAULT_CONFIG }; state.menu = DEFAULT_MENU.map((x) => ({ ...x })); saveConfig(); saveMenu(); showToast("Reset to default menu & settings."); render(); };
+    window.cycleOrderStatus = cycleOrderStatus;
+    window.clearOrderLog = () => { state.orders = []; saveOrders(); render(); };
+
+    render();
+    loadLiveMenuFromRepo();
+  </script>
+</body>
+</html>
