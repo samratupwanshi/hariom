@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:56:55.903Z",
+  "updatedAt": "2026-12-13T08:58:35.765Z",
   "config": {
     "restaurantName": "Shri Siddhi Vinayak Khana Khajana",
     "tagLine": "Pure Veg • Homestyle Meals & Falahari Specials",
@@ -305,6 +305,16 @@
       "name": "Papad",
       "category": "Accompaniments",
       "price": 7,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 30,
+      "name": "Chai",
+      "category": "Breakfast",
+      "price": 30,
       "isVeg": true,
       "noOnionGarlic": false,
       "available": true,
