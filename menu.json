@@ -1,0 +1,314 @@
+{
+  "updatedAt": "2026-12-13T08:46:01.592Z",
+  "config": {
+    "restaurantName": "Shri Siddhi Vinayak Khana Khajana",
+    "tagLine": "Pure Veg • Homestyle Meals & Falahari Specials",
+    "locality": "Balaghat Locality (~1 km)",
+    "prepTime": "20–25 mins",
+    "fssai": "21426270001852",
+    "whatsappNumber": "919516130228",
+    "isOpen": true,
+    "deliveryEnabled": true,
+    "pickupEnabled": true,
+    "packagingFee": 0,
+    "deliveryFee": 20,
+    "freeDeliveryAbove": 200,
+    "discountEnabled": false,
+    "discountType": "percent",
+    "discountValue": 10,
+    "discountCode": "SAVE10",
+    "minOrderForDiscount": 0
+  },
+  "menu": [
+    {
+      "id": 1,
+      "name": "Satvik Thali",
+      "category": "Thali",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": "Without onion and garlic. Dal Fry + Seasonal Vegetable..."
+    },
+    {
+      "id": 2,
+      "name": "Special Thali",
+      "category": "Thali",
+      "price": 120,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Dal Fry + Seasonal Vegetable + Paneer Masala..."
+    },
+    {
+      "id": 3,
+      "name": "Regular Thali",
+      "category": "Thali",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Dal Fry + Seasonal Vegetable + 4 Roti + Rice..."
+    },
+    {
+      "id": 4,
+      "name": "Kaju Paneer Masala",
+      "category": "Main Course",
+      "price": 150,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg preparation"
+    },
+    {
+      "id": 5,
+      "name": "Ghee Dal Tadka",
+      "category": "Main Course",
+      "price": 120,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg preparation"
+    },
+    {
+      "id": 6,
+      "name": "Dal Fry",
+      "category": "Main Course",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 7,
+      "name": "Dal Fry without Onion and Garlic",
+      "category": "Main Course",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": "Without onion and garlic"
+    },
+    {
+      "id": 8,
+      "name": "Paneer Masala",
+      "category": "Main Course",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg Preparation"
+    },
+    {
+      "id": 9,
+      "name": "Paneer Bhurji",
+      "category": "Main Course",
+      "price": 120,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 10,
+      "name": "Chole Paneer",
+      "category": "Main Course",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 11,
+      "name": "Aloo Chole",
+      "category": "Main Course",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 12,
+      "name": "Aloo Jeera",
+      "category": "Main Course",
+      "price": 70,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": "Without onion and garlic"
+    },
+    {
+      "id": 13,
+      "name": "Dum Aloo",
+      "category": "Main Course",
+      "price": 120,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg preparation"
+    },
+    {
+      "id": 14,
+      "name": "Matar Paneer Masala",
+      "category": "Main Course",
+      "price": 120,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg preparation"
+    },
+    {
+      "id": 15,
+      "name": "Tamatar Chatni",
+      "category": "Main Course",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Veg Preparation"
+    },
+    {
+      "id": 16,
+      "name": "Falahari Aloo",
+      "category": "Falahari Specials",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 17,
+      "name": "Sabudana Khichdi",
+      "category": "Falahari Specials",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 18,
+      "name": "Sabudana Vada (4 Pieces)",
+      "category": "Falahari Specials",
+      "price": 100,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": "Served with dahi tadka"
+    },
+    {
+      "id": 19,
+      "name": "Falhari Platter",
+      "category": "Falahari Specials",
+      "price": 160,
+      "isVeg": true,
+      "noOnionGarlic": true,
+      "available": true,
+      "desc": "4 Pcs sigada Puri / Aloo Halwa / Dahi Tadka / Falahari Namkeen / Aloo Sabji"
+    },
+    {
+      "id": 20,
+      "name": "Poha",
+      "category": "Breakfast",
+      "price": 60,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 21,
+      "name": "Paneer Paratha",
+      "category": "Breads",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Served with achar"
+    },
+    {
+      "id": 22,
+      "name": "Aloo Paratha",
+      "category": "Breads",
+      "price": 60,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": "Served with achar"
+    },
+    {
+      "id": 23,
+      "name": "Paratha",
+      "category": "Breads",
+      "price": 10,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 24,
+      "name": "Ghee Roti",
+      "category": "Breads",
+      "price": 10,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 25,
+      "name": "Roti",
+      "category": "Breads",
+      "price": 7,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 26,
+      "name": "Jeera Rice",
+      "category": "Rice",
+      "price": 90,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 27,
+      "name": "Rice",
+      "category": "Rice",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 28,
+      "name": "Poori Bhaji (4 Poori)",
+      "category": "Snack",
+      "price": 80,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": 29,
+      "name": "Papad",
+      "category": "Accompaniments",
+      "price": 7,
+      "isVeg": true,
+      "noOnionGarlic": false,
+      "available": true,
+      "desc": ""
+    }
+  ]
+}
