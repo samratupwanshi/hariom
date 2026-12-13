@@ -73,7 +73,7 @@
       locality: "Balaghat Locality (~1 km)",
       prepTime: "20–25 mins",
       fssai: "21426270001852",
-      whatsappNumber: "919516130228",
+      whatsappNumber: "919424968208",
       isOpen: true,
       deliveryEnabled: true,
       pickupEnabled: true,
@@ -497,7 +497,7 @@
     }
 
     function getWhatsAppUrl(orderId, summary) {
-      const cleanPhone = String(state.config.whatsappNumber || "919516130228").replace(/\D/g, "");
+      const cleanPhone = String(state.config.whatsappNumber || "919424968208").replace(/\D/g, "");
       return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(buildWhatsAppMessage(orderId, summary))}`;
     }
 
