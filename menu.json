@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:46:01.592Z",
+  "updatedAt": "2026-12-13T08:56:55.903Z",
   "config": {
     "restaurantName": "Shri Siddhi Vinayak Khana Khajana",
     "tagLine": "Pure Veg • Homestyle Meals & Falahari Specials",
@@ -24,7 +24,7 @@
       "id": 1,
       "name": "Satvik Thali",
       "category": "Thali",
-      "price": 100,
+      "price": 80,
       "isVeg": true,
       "noOnionGarlic": true,
       "available": true,
